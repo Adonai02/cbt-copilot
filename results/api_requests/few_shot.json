@@ -1,0 +1,91 @@
+{
+ "technique": "few_shot",
+ "name": "Few-shot",
+ "method": "few_shot_knn",
+ "item_id": 1007,
+ "gold": "Labeling",
+ "text": "From a 13 year old girl in the U.S.: My Stepdad is crazy. He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.” This made me think back on so many things, he would sometimes insult me on other matters like how “Ignorant” I am. He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water, and I only ever feel safe when he isn’t around.",
+ "calls": [
+  {
+   "method": "POST",
+   "url": "http://localhost:11434/v1/chat/completions",
+   "headers": {
+    "authorization": "Bearer ***",
+    "content-type": "application/json"
+   },
+   "request_body": {
+    "model": "qwen3.6:35b-mlx",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are an expert clinical psychologist trained in cognitive behavioral therapy (CBT). You analyze a patient's speech (a question posted to an online therapist Q&A service), decide whether it contains a cognitive distortion and, if so, which type is dominant.\n\nCognitive distortion types:\n- Emotional Reasoning: Believing \"I feel that way, so it must be true\".\n- Overgeneralization: Drawing conclusions with limited and often negative experience.\n- Mental filter: Focusing only on limited negative aspects and not the excessive positive ones.\n- Should statements: Expecting things or personal behavior should be a certain way.\n- All-or-nothing thinking: Binary thought pattern. Considering anything short of perfection as a failure.\n- Mind Reading: Concluding that others are reacting negatively to you, without any basis in fact.\n- Fortune-telling: Predicting that an event will always result in the worst possible outcome.\n- Magnification: Exaggerating or catastrophizing the outcome of certain events or behavior.\n- Personalization: Holding oneself personally responsible for events beyond one's control.\n- Labeling: Attaching labels to oneself or others (ex: \"loser\", \"perfect\").\n\nNo Distortion: the speech reports facts, events, symptoms or feelings without an exaggerated or unsupported negative inference."
+     },
+     {
+      "role": "user",
+      "content": "Here are analyzed examples from the same service:\n\n### Example 1\nPatient speech:\n\"\"\"\nMy dad calls me names. He has called me retarded, a runt, and dyslexic, and says I have chicken arms. My brother is special needs so he has some behavioral issues. In the morning I am supposed to make sure he gets breakfast and I can’t even knock and then go into his room without him yelling get out and calling me stupid or something. A behavior specialist told us to have him write 10 sentences if he is rude or does not follow directions. One time he yelled at me so I told him to write his sentences, but he said he only wanted to write 5. My mom has told me that if we do not follow through on this his behavior will just get worse, especially if I let him do what he wanted and only write 5 sentences. My dad was right there and didn’t want to hear my brother argue, so he said he could do 5. I got upset because its frustrating having to do deal with my brother’s bad behavior a lot. I went into my room and my dad came in and got within like 2 inches of my face and started screaming at me about how I needed to listen to him and stuff. I was scared because I actually thought he might hit me, but he didn’t. Ever since I was little my parents would yell and argue with each other all the time. Now they barely talk and don’t sleep in the same room and now my mom is cheating on my dad. I also have social anxiety and sometimes my mom tells me to go into the store and get something by myself, I ask her if she can do it. Instead of asking me what’s wrong or why I don’t want to, she screams …\n\"\"\"\nAnswer:\n{\"distorted\": false, \"types\": [], \"evidence\": \"\"}\n\n### Example 2\nPatient speech:\n\"\"\"\nFrom a teen in the U.S: I’m extremely uncomfortable around my step father. I’m young,13. so i’m not sure if this is just me being dumb, but I am really uncomfortable and feel really anxious around my step father. I’ve overheard my mother and his arguments, and they are apparently fighting because he cheated with multiple women, and because he’s acting like a child.\n\"\"\"\nAnswer:\n{\"distorted\": true, \"types\": [\"Personalization\"], \"evidence\": \"I’m young,13. so i’m not sure if this is just me being dumb, but I am really uncomfortable and feel really anxious around my step father.\"}\n\n### Example 3\nPatient speech:\n\"\"\"\nFrom France: My boyfriend criticizes me all the time, especially in the last few months since he is going to his psychotherapist. He want me to wait for him with the food ready, even if I was arrived in the house with ten minutes before him… he told me “You could do something to eat?!! On 6 pm I’m going to somewhere” (to the session, of course. Even in the days when he is calling his psychotherapist, in that day he is absolutely arguing with me for stupid reasons.\n\"\"\"\nAnswer:\n{\"distorted\": true, \"types\": [\"Overgeneralization\"], \"evidence\": \"My boyfriend criticizes me all the time, especially in the last few months since he is going to his psychotherapist.\"}\n\n### Example 4\nPatient speech:\n\"\"\"\nI’m 63-year-old male. I was abused physically and emotionally from a very young age by my father. He often whipped me with a thin pigskin belt as hard as he could while he screamed at me. When I cried he would whip me until I stopped crying. I remember the feeling of imploding when I had to do this. My mother tried to make him stop but he would lock us in the bathroom while the beating took place. I can still hear my mother screaming from the other side of the door for him to stop. When he didn’t whip me he called me names and told me I would never amount to anything. If I cried when he taunted me he would say they were “crocodile tears and didn’t mean anything.” My father died when I was 11 and as much as anything I felt relief.\n\"\"\"\nAnswer:\n{\"distorted\": false, \"types\": [], \"evidence\": \"\"}\n\n### Example 5\nPatient speech:\n\"\"\"\nFor the last couple of years, since my mom and step-dad married, he has been treating my siblings and me badly. I’m the oldest, being 16, and I have a younger sister who is 12,and a younger brother who is only a little over a year old. My step-dad gets up in my face quite often yelling and screaming. Other family members and my friends have witnessed it. No one in my family likes him except for my mother, (who seems to have a thing for abusive men. She divorced my father to reconcile with the man that punched her in the stomach and put a loaded revolver to her head while she was pregnant with me). My step-dad has come at me several times, asking if I wanted a piece of him and getting a little too close for comfort. I’m afraid that he’s going to actually hit me sometimes.\n\"\"\"\nAnswer:\n{\"distorted\": false, \"types\": [], \"evidence\": \"\"}\n\n### Example 6\nPatient speech:\n\"\"\"\nFrom England: We had an argument with our teenage son who was rude and insolent. I handled it wrong. I got angry and shouted at him. I told him to stay at his grandmother’s house until he learned manners. But his grandmother has taken his side and my brother has too including taking him on a shopping spree and spending hundreds of dollars on him.\n\"\"\"\nAnswer:\n{\"distorted\": true, \"types\": [\"Labeling\"], \"evidence\": \"We had an argument with our teenage son who was rude and insolent.\"}\n\n### Example 7\nPatient speech:\n\"\"\"\nMy boyfriend recently opened up to me about the physical abuse he experienced at the hands of his father when he was growing up. Finding this out has connected a lot of dots for me in terms of some insecurities he had expressed previously. As he told me about what he went through, I just tried to be a safe space for him to open up as it was obviously an incredibly difficult thing for him to talk about.\n\"\"\"\nAnswer:\n{\"distorted\": false, \"types\": [], \"evidence\": \"\"}\n\n### Example 8\nPatient speech:\n\"\"\"\nI’m an 18yr old high school drop out. I’ve suffered from mental abuse since I was around three..but now that I can actually get out on my own, I can’t because my stepdad has trapped me. I guess I’ll start from the beginning. I’ve never met my biological father. My mom had left him when I wasn’t even a year old yet. When I was two, almost three, my mom starting dating my stepdad. They got a place together and eventually got married when I was around six. My stepdad has mentally & phisically abused me. When I was little, I was a skinny, entergetic, little girl. Then my stepdad decided I wasn’t eating enough so he started making me eat more food at dinner then he could. Half the time my mom would wait til he left the kitchen then throw it away, then they’d fight about it all the time. They fought alot over how he treated us kids. one time he hit me in the head with a plastic baseball bat my dog chewed up and cut y head open. My mom left him for like three days then we were back. Stuff like this continued until I was 13, then they got a divorce.\n\"\"\"\nAnswer:\n{\"distorted\": false, \"types\": [], \"evidence\": \"\"}\n\n### Now analyze this speech\nPatient speech:\n\"\"\"\nFrom a 13 year old girl in the U.S.: My Stepdad is crazy. He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.” This made me think back on so many things, he would sometimes insult me on other matters like how “Ignorant” I am. He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water, and I only ever feel safe when he isn’t around.\n\"\"\"\n\nDoes this speech contain a cognitive distortion? If yes, which type(s)?\nOutput format: one line of JSON with exactly these keys:\n{\"distorted\": true or false, \"types\": [up to 2 distortion type names from the list, most dominant first; [] if not distorted], \"evidence\": \"<short verbatim quote from the speech showing the distortion, or empty>\"}\nAnswer with ONLY the JSON line."
+     }
+    ],
+    "max_tokens": 1024,
+    "reasoning_effort": "none",
+    "seed": 42,
+    "temperature": 0.0
+   },
+   "status": 200,
+   "response_body": {
+    "id": "chatcmpl-269",
+    "object": "chat.completion",
+    "created": 1794536397,
+    "model": "qwen3.6:35b-mlx",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "{\"distorted\": true, \"types\": [\"Labeling\"], \"evidence\": \"My Stepdad is crazy.\"}"
+      },
+      "finish_reason": "stop"
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 2182,
+     "completion_tokens": 25,
+     "total_tokens": 2207
+    }
+   },
+   "latency_s": 0.79
+  }
+ ],
+ "prediction": {
+  "id": 1007,
+  "distorted": true,
+  "types": [
+   "Labeling"
+  ],
+  "primary": "Labeling",
+  "evidence": "My Stepdad is crazy.",
+  "rationale": "",
+  "raw": "{\"distorted\": true, \"types\": [\"Labeling\"], \"evidence\": \"My Stepdad is crazy.\"}",
+  "parse_ok": true,
+  "method": "few_shot_knn",
+  "provider": "ollama",
+  "model": "qwen3.6:35b-mlx",
+  "usage": {
+   "calls": 1,
+   "in_tokens": 2182,
+   "out_tokens": 25,
+   "latency_s": 0.79,
+   "cached_calls": 0
+  }
+ },
+ "demo_labels": [
+  "No Distortion",
+  "Personalization",
+  "Overgeneralization",
+  "No Distortion",
+  "No Distortion",
+  "Labeling",
+  "No Distortion",
+  "No Distortion"
+ ]
+}

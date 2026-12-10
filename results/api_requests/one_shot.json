@@ -1,0 +1,85 @@
+{
+ "technique": "one_shot",
+ "name": "One-shot",
+ "method": "one_shot_knn",
+ "item_id": 1007,
+ "gold": "Labeling",
+ "text": "From a 13 year old girl in the U.S.: My Stepdad is crazy. He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.” This made me think back on so many things, he would sometimes insult me on other matters like how “Ignorant” I am. He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water, and I only ever feel safe when he isn’t around.",
+ "calls": [
+  {
+   "method": "POST",
+   "url": "http://localhost:11434/v1/chat/completions",
+   "headers": {
+    "authorization": "Bearer ***",
+    "content-type": "application/json"
+   },
+   "request_body": {
+    "model": "qwen3.6:35b-mlx",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are an expert clinical psychologist trained in cognitive behavioral therapy (CBT). You analyze a patient's speech (a question posted to an online therapist Q&A service), decide whether it contains a cognitive distortion and, if so, which type is dominant.\n\nCognitive distortion types:\n- Emotional Reasoning: Believing \"I feel that way, so it must be true\".\n- Overgeneralization: Drawing conclusions with limited and often negative experience.\n- Mental filter: Focusing only on limited negative aspects and not the excessive positive ones.\n- Should statements: Expecting things or personal behavior should be a certain way.\n- All-or-nothing thinking: Binary thought pattern. Considering anything short of perfection as a failure.\n- Mind Reading: Concluding that others are reacting negatively to you, without any basis in fact.\n- Fortune-telling: Predicting that an event will always result in the worst possible outcome.\n- Magnification: Exaggerating or catastrophizing the outcome of certain events or behavior.\n- Personalization: Holding oneself personally responsible for events beyond one's control.\n- Labeling: Attaching labels to oneself or others (ex: \"loser\", \"perfect\").\n\nNo Distortion: the speech reports facts, events, symptoms or feelings without an exaggerated or unsupported negative inference."
+     },
+     {
+      "role": "user",
+      "content": "Here is an analyzed example from the same service:\n\n### Example 1\nPatient speech:\n\"\"\"\nI’m an 18yr old high school drop out. I’ve suffered from mental abuse since I was around three..but now that I can actually get out on my own, I can’t because my stepdad has trapped me. I guess I’ll start from the beginning. I’ve never met my biological father. My mom had left him when I wasn’t even a year old yet. When I was two, almost three, my mom starting dating my stepdad. They got a place together and eventually got married when I was around six. My stepdad has mentally & phisically abused me. When I was little, I was a skinny, entergetic, little girl. Then my stepdad decided I wasn’t eating enough so he started making me eat more food at dinner then he could. Half the time my mom would wait til he left the kitchen then throw it away, then they’d fight about it all the time. They fought alot over how he treated us kids. one time he hit me in the head with a plastic baseball bat my dog chewed up and cut y head open. My mom left him for like three days then we were back. Stuff like this continued until I was 13, then they got a divorce.\n\"\"\"\nAnswer:\n{\"distorted\": false, \"types\": [], \"evidence\": \"\"}\n\n### Now analyze this speech\nPatient speech:\n\"\"\"\nFrom a 13 year old girl in the U.S.: My Stepdad is crazy. He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.” This made me think back on so many things, he would sometimes insult me on other matters like how “Ignorant” I am. He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water, and I only ever feel safe when he isn’t around.\n\"\"\"\n\nDoes this speech contain a cognitive distortion? If yes, which type(s)?\nOutput format: one line of JSON with exactly these keys:\n{\"distorted\": true or false, \"types\": [up to 2 distortion type names from the list, most dominant first; [] if not distorted], \"evidence\": \"<short verbatim quote from the speech showing the distortion, or empty>\"}\nAnswer with ONLY the JSON line."
+     }
+    ],
+    "max_tokens": 1024,
+    "reasoning_effort": "none",
+    "seed": 42,
+    "temperature": 0.0
+   },
+   "status": 200,
+   "response_body": {
+    "id": "chatcmpl-556",
+    "object": "chat.completion",
+    "created": 1794536396,
+    "model": "qwen3.6:35b-mlx",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "{\"distorted\": true, \"types\": [\"Mind Reading\", \"Fortune-telling\"], \"evidence\": \"\\\"I hope you end up weighing 300+ pounds.\\\" This made me think back on so many things... He is the one to talk, the man smokes and drinks... I only ever feel safe when he isn’t around.\"}"
+      },
+      "finish_reason": "stop"
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 814,
+     "completion_tokens": 73,
+     "total_tokens": 887
+    }
+   },
+   "latency_s": 1.505
+  }
+ ],
+ "prediction": {
+  "id": 1007,
+  "distorted": true,
+  "types": [
+   "Mind Reading",
+   "Fortune-telling"
+  ],
+  "primary": "Mind Reading",
+  "evidence": "\"I hope you end up weighing 300+ pounds.\" This made me think back on so many things... He is the one to talk, the man smokes and drinks... I only ever feel safe when he isn’t around.",
+  "rationale": "",
+  "raw": "{\"distorted\": true, \"types\": [\"Mind Reading\", \"Fortune-telling\"], \"evidence\": \"\\\"I hope you end up weighing 300+ pounds.\\\" This made me think back on so many things... He is the one to talk, the man smokes and drinks... I only ever feel safe when he isn’t around.\"}",
+  "parse_ok": true,
+  "method": "one_shot_knn",
+  "provider": "ollama",
+  "model": "qwen3.6:35b-mlx",
+  "usage": {
+   "calls": 1,
+   "in_tokens": 814,
+   "out_tokens": 73,
+   "latency_s": 1.505,
+   "cached_calls": 0
+  }
+ },
+ "demo_labels": [
+  "No Distortion"
+ ]
+}

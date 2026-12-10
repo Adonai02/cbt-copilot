@@ -1,0 +1,12 @@
+.env
+.venv/
+data/raw/
+.cache/
+logs/
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+slides/node_modules/
+slides/build/
+.DS_Store

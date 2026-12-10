@@ -1,0 +1,308 @@
+{
+ "technique": "tot",
+ "name": "Tree-of-thought",
+ "method": "tree_of_thought",
+ "item_id": 1007,
+ "gold": "Labeling",
+ "text": "From a 13 year old girl in the U.S.: My Stepdad is crazy. He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.” This made me think back on so many things, he would sometimes insult me on other matters like how “Ignorant” I am. He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water, and I only ever feel safe when he isn’t around.",
+ "calls": [
+  {
+   "method": "POST",
+   "url": "http://localhost:11434/v1/chat/completions",
+   "headers": {
+    "authorization": "Bearer ***",
+    "content-type": "application/json"
+   },
+   "request_body": {
+    "model": "qwen3.6:35b-mlx",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are an expert clinical psychologist trained in cognitive behavioral therapy (CBT). You analyze a patient's speech (a question posted to an online therapist Q&A service), decide whether it contains a cognitive distortion and, if so, which type is dominant.\n\nCognitive distortion types:\n- Emotional Reasoning: Believing \"I feel that way, so it must be true\".\n- Overgeneralization: Drawing conclusions with limited and often negative experience.\n- Mental filter: Focusing only on limited negative aspects and not the excessive positive ones.\n- Should statements: Expecting things or personal behavior should be a certain way.\n- All-or-nothing thinking: Binary thought pattern. Considering anything short of perfection as a failure.\n- Mind Reading: Concluding that others are reacting negatively to you, without any basis in fact.\n- Fortune-telling: Predicting that an event will always result in the worst possible outcome.\n- Magnification: Exaggerating or catastrophizing the outcome of certain events or behavior.\n- Personalization: Holding oneself personally responsible for events beyond one's control.\n- Labeling: Attaching labels to oneself or others (ex: \"loser\", \"perfect\").\n\nNo Distortion: the speech reports facts, events, symptoms or feelings without an exaggerated or unsupported negative inference."
+     },
+     {
+      "role": "user",
+      "content": "Patient speech:\n\"\"\"\nFrom a 13 year old girl in the U.S.: My Stepdad is crazy. He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.” This made me think back on so many things, he would sometimes insult me on other matters like how “Ignorant” I am. He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water, and I only ever feel safe when he isn’t around.\n\"\"\"\n\nTree-of-thought step 1 (PROPOSE). Propose up to 3 DIFFERENT candidate cognitive distortions that might be present in this speech. For each candidate quote the exact span of the speech that would be its evidence. Only propose candidates with some textual support; propose fewer if fewer are plausible.\nOutput ONLY JSON: {\"candidates\": [{\"type\": \"<distortion type name>\", \"evidence\": \"<verbatim quote>\"}]}"
+     }
+    ],
+    "max_tokens": 1024,
+    "reasoning_effort": "none",
+    "seed": 42,
+    "temperature": 0.7
+   },
+   "status": 200,
+   "response_body": {
+    "id": "chatcmpl-588",
+    "object": "chat.completion",
+    "created": 1794536413,
+    "model": "qwen3.6:35b-mlx",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "{\n  \"candidates\": [\n    {\n      \"type\": \"Mental filter\",\n      \"evidence\": \"He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water\"\n    },\n    {\n      \"type\": \"Overgeneralization\",\n      \"evidence\": \"My Stepdad is crazy... He would sometimes insult me on other matters like how “Ignorant” I am.\"\n    },\n    {\n      \"type\": \"Personalization\",\n      \"evidence\": \"He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.”\"\n    }\n  ]\n}"
+      },
+      "finish_reason": "stop"
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 510,
+     "completion_tokens": 171,
+     "total_tokens": 681
+    }
+   },
+   "latency_s": 3.191
+  },
+  {
+   "method": "POST",
+   "url": "http://localhost:11434/v1/chat/completions",
+   "headers": {
+    "authorization": "Bearer ***",
+    "content-type": "application/json"
+   },
+   "request_body": {
+    "model": "qwen3.6:35b-mlx",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are an expert clinical psychologist trained in cognitive behavioral therapy (CBT). You analyze a patient's speech (a question posted to an online therapist Q&A service), decide whether it contains a cognitive distortion and, if so, which type is dominant.\n\nCognitive distortion types:\n- Emotional Reasoning: Believing \"I feel that way, so it must be true\".\n- Overgeneralization: Drawing conclusions with limited and often negative experience.\n- Mental filter: Focusing only on limited negative aspects and not the excessive positive ones.\n- Should statements: Expecting things or personal behavior should be a certain way.\n- All-or-nothing thinking: Binary thought pattern. Considering anything short of perfection as a failure.\n- Mind Reading: Concluding that others are reacting negatively to you, without any basis in fact.\n- Fortune-telling: Predicting that an event will always result in the worst possible outcome.\n- Magnification: Exaggerating or catastrophizing the outcome of certain events or behavior.\n- Personalization: Holding oneself personally responsible for events beyond one's control.\n- Labeling: Attaching labels to oneself or others (ex: \"loser\", \"perfect\").\n\nNo Distortion: the speech reports facts, events, symptoms or feelings without an exaggerated or unsupported negative inference."
+     },
+     {
+      "role": "user",
+      "content": "Patient speech:\n\"\"\"\nFrom a 13 year old girl in the U.S.: My Stepdad is crazy. He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.” This made me think back on so many things, he would sometimes insult me on other matters like how “Ignorant” I am. He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water, and I only ever feel safe when he isn’t around.\n\"\"\"\n\nHypothesis: the dominant cognitive distortion in the speech is \"Mental filter\" (Focusing only on limited negative aspects and not the excessive positive ones.)\nProposed evidence: \"He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water\"\n\nTree-of-thought step 2 (EVALUATE). Using ONLY the text, argue briefly FOR the hypothesis, then AGAINST it (e.g. the thought may be realistic and supported by facts, or another type may fit better). Then rate how well the hypothesis fits on a 1-10 scale (10 = clearly correct, 1 = clearly wrong).\nWrite the rating as the LAST line, as JSON: {\"score\": <integer 1-10>}"
+     }
+    ],
+    "max_tokens": 1024,
+    "reasoning_effort": "none",
+    "seed": 42,
+    "temperature": 0.0
+   },
+   "status": 200,
+   "response_body": {
+    "id": "chatcmpl-500",
+    "object": "chat.completion",
+    "created": 1794536421,
+    "model": "qwen3.6:35b-mlx",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "**Argument FOR the hypothesis:**\nThe patient focuses heavily on the stepdad's negative behaviors (smoking, drinking, eating sweets) and his insulting comments. By listing these specific negative traits and actions, she constructs a narrative where he is hypocritical and dangerous. This could be seen as filtering out any neutral or positive interactions to focus exclusively on the \"crazy\" and harmful aspects of his behavior, thereby reinforcing her feeling that he is unsafe.\n\n**Argument AGAINST the hypothesis:**\nThe core of the speech is not merely focusing on negative details while ignoring positives; it is a direct reaction to specific, verifiable events (the quote about weight, past insults). The statement \"He is the one to talk\" is a logical rebuttal to his hypocrisy, not necessarily a cognitive distortion. The dominant distortion here is actually **Mind Reading** or **Fortune-telling** regarding the stepdad's intent (\"I hope you end up weighing 300+ pounds\" implies a malicious prediction of her future), or potentially **Labeling** (\"He is crazy\"). However, the most prominent distortion in the final sentence (\"I only ever feel safe when he isn’t around\") is likely **Emotional Reasoning** (feeling unsafe means he is objectively dangerous) or **All-or-Nothing Thinking** (he is either a threat or not). The \"Mental Filter\" hypothesis ignores that the negative evidence cited (insults, threats) is presented as factual occurrences rather than just selective attention. The speech reports specific traumatic events and insults, which are facts, not necessarily distortions of those facts. Therefore, labeling it primarily as Mental Filter misses the more active distortions of interpreting intent or emotional reasoning.\n\n{\"score\": 3}"
+      },
+      "finish_reason": "stop"
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 591,
+     "completion_tokens": 353,
+     "total_tokens": 944
+    }
+   },
+   "latency_s": 7.999
+  },
+  {
+   "method": "POST",
+   "url": "http://localhost:11434/v1/chat/completions",
+   "headers": {
+    "authorization": "Bearer ***",
+    "content-type": "application/json"
+   },
+   "request_body": {
+    "model": "qwen3.6:35b-mlx",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are an expert clinical psychologist trained in cognitive behavioral therapy (CBT). You analyze a patient's speech (a question posted to an online therapist Q&A service), decide whether it contains a cognitive distortion and, if so, which type is dominant.\n\nCognitive distortion types:\n- Emotional Reasoning: Believing \"I feel that way, so it must be true\".\n- Overgeneralization: Drawing conclusions with limited and often negative experience.\n- Mental filter: Focusing only on limited negative aspects and not the excessive positive ones.\n- Should statements: Expecting things or personal behavior should be a certain way.\n- All-or-nothing thinking: Binary thought pattern. Considering anything short of perfection as a failure.\n- Mind Reading: Concluding that others are reacting negatively to you, without any basis in fact.\n- Fortune-telling: Predicting that an event will always result in the worst possible outcome.\n- Magnification: Exaggerating or catastrophizing the outcome of certain events or behavior.\n- Personalization: Holding oneself personally responsible for events beyond one's control.\n- Labeling: Attaching labels to oneself or others (ex: \"loser\", \"perfect\").\n\nNo Distortion: the speech reports facts, events, symptoms or feelings without an exaggerated or unsupported negative inference."
+     },
+     {
+      "role": "user",
+      "content": "Patient speech:\n\"\"\"\nFrom a 13 year old girl in the U.S.: My Stepdad is crazy. He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.” This made me think back on so many things, he would sometimes insult me on other matters like how “Ignorant” I am. He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water, and I only ever feel safe when he isn’t around.\n\"\"\"\n\nHypothesis: the dominant cognitive distortion in the speech is \"Overgeneralization\" (Drawing conclusions with limited and often negative experience.)\nProposed evidence: \"My Stepdad is crazy... He would sometimes insult me on other matters like how “Ignorant” I am.\"\n\nTree-of-thought step 2 (EVALUATE). Using ONLY the text, argue briefly FOR the hypothesis, then AGAINST it (e.g. the thought may be realistic and supported by facts, or another type may fit better). Then rate how well the hypothesis fits on a 1-10 scale (10 = clearly correct, 1 = clearly wrong).\nWrite the rating as the LAST line, as JSON: {\"score\": <integer 1-10>}"
+     }
+    ],
+    "max_tokens": 1024,
+    "reasoning_effort": "none",
+    "seed": 42,
+    "temperature": 0.0
+   },
+   "status": 200,
+   "response_body": {
+    "id": "chatcmpl-513",
+    "object": "chat.completion",
+    "created": 1794536430,
+    "model": "qwen3.6:35b-mlx",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "**Argument FOR the hypothesis:**\nThe patient states, \"My Stepdad is crazy,\" based on a single recent comment (\"I hope you end up weighing 300+ pounds\") and a general pattern of insults regarding her intelligence. Labeling an entire person as \"crazy\" based on specific negative interactions can be viewed as an overgeneralization, where the patient takes specific instances of hurtful behavior and applies a broad, negative label to the individual's overall character or mental state.\n\n**Argument AGAINST the hypothesis:**\nThe term \"crazy\" is often used colloquially to express shock or anger at a specific statement rather than a clinical diagnosis or a logical generalization about the stepdad's entire personality. The speech provides concrete evidence of verbal abuse (insults about being ignorant, wishing weight gain) and behavioral contradictions (smoking/drinking while criticizing her). The feeling that he is \"crazy\" is a reaction to these specific, harmful actions rather than an unwarranted leap from limited data. Furthermore, the statement \"I only ever feel safe when he isn’t around\" reflects a realistic assessment of safety based on repeated negative experiences, not necessarily a distortion. A stronger candidate for distortion might be **Labeling** (attaching the label \"crazy\" to him) or simply reporting facts of verbal abuse without a clear cognitive error in the inference itself, as the stepdad's behavior is objectively harmful. The hypothesis of Overgeneralization is weak because the conclusion (\"he is crazy\") is more of an emotional reaction/label than a logical generalization about future events or broad traits derived from limited data.\n\n{\"score\": 4}"
+      },
+      "finish_reason": "stop"
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 578,
+     "completion_tokens": 338,
+     "total_tokens": 916
+    }
+   },
+   "latency_s": 8.415
+  },
+  {
+   "method": "POST",
+   "url": "http://localhost:11434/v1/chat/completions",
+   "headers": {
+    "authorization": "Bearer ***",
+    "content-type": "application/json"
+   },
+   "request_body": {
+    "model": "qwen3.6:35b-mlx",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are an expert clinical psychologist trained in cognitive behavioral therapy (CBT). You analyze a patient's speech (a question posted to an online therapist Q&A service), decide whether it contains a cognitive distortion and, if so, which type is dominant.\n\nCognitive distortion types:\n- Emotional Reasoning: Believing \"I feel that way, so it must be true\".\n- Overgeneralization: Drawing conclusions with limited and often negative experience.\n- Mental filter: Focusing only on limited negative aspects and not the excessive positive ones.\n- Should statements: Expecting things or personal behavior should be a certain way.\n- All-or-nothing thinking: Binary thought pattern. Considering anything short of perfection as a failure.\n- Mind Reading: Concluding that others are reacting negatively to you, without any basis in fact.\n- Fortune-telling: Predicting that an event will always result in the worst possible outcome.\n- Magnification: Exaggerating or catastrophizing the outcome of certain events or behavior.\n- Personalization: Holding oneself personally responsible for events beyond one's control.\n- Labeling: Attaching labels to oneself or others (ex: \"loser\", \"perfect\").\n\nNo Distortion: the speech reports facts, events, symptoms or feelings without an exaggerated or unsupported negative inference."
+     },
+     {
+      "role": "user",
+      "content": "Patient speech:\n\"\"\"\nFrom a 13 year old girl in the U.S.: My Stepdad is crazy. He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.” This made me think back on so many things, he would sometimes insult me on other matters like how “Ignorant” I am. He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water, and I only ever feel safe when he isn’t around.\n\"\"\"\n\nHypothesis: the dominant cognitive distortion in the speech is \"Personalization\" (Holding oneself personally responsible for events beyond one's control.)\nProposed evidence: \"He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.”\"\n\nTree-of-thought step 2 (EVALUATE). Using ONLY the text, argue briefly FOR the hypothesis, then AGAINST it (e.g. the thought may be realistic and supported by facts, or another type may fit better). Then rate how well the hypothesis fits on a 1-10 scale (10 = clearly correct, 1 = clearly wrong).\nWrite the rating as the LAST line, as JSON: {\"score\": <integer 1-10>}"
+     }
+    ],
+    "max_tokens": 1024,
+    "reasoning_effort": "none",
+    "seed": 42,
+    "temperature": 0.0
+   },
+   "status": 200,
+   "response_body": {
+    "id": "chatcmpl-235",
+    "object": "chat.completion",
+    "created": 1794536436,
+    "model": "qwen3.6:35b-mlx",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "**Argument FOR:**\nThe patient describes feeling unsafe and being subjected to verbal abuse (\"insulted,\" \"hope you end up weighing 300+ pounds\"). Personalization involves taking responsibility for things beyond one's control. The patient might be internalizing the stepdad's negative comments, implying that his insults reflect her actual worth or future, thereby making her responsible for his toxic behavior or believing she is the cause of his negativity.\n\n**Argument AGAINST:**\nThe speech primarily exhibits **Mind Reading** and **Fortune-telling**. The stepdad's comment (\"I hope you end up weighing 300+ pounds\") is a prediction of a negative future outcome, which aligns with Fortune-telling. Furthermore, the patient interprets his general behavior (smoking, drinking) as a direct personal attack or judgment on her character (\"Ignorant\"), assuming he is reacting negatively to her without clear evidence of his internal state regarding her specific worth beyond the insults. The core distortion is not that she feels *responsible* for his actions (Personalization), but rather that she is interpreting his hostile statements as definitive truths about her future and character (Mind Reading/Fortune-telling). The statement \"I only ever feel safe when he isn’t around\" is a factual report of her emotional state in response to his behavior, not necessarily a cognitive distortion of responsibility.\n\n{\"score\": 2}"
+      },
+      "finish_reason": "stop"
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 591,
+     "completion_tokens": 286,
+     "total_tokens": 877
+    }
+   },
+   "latency_s": 6.937
+  },
+  {
+   "method": "POST",
+   "url": "http://localhost:11434/v1/chat/completions",
+   "headers": {
+    "authorization": "Bearer ***",
+    "content-type": "application/json"
+   },
+   "request_body": {
+    "model": "qwen3.6:35b-mlx",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are an expert clinical psychologist trained in cognitive behavioral therapy (CBT). You analyze a patient's speech (a question posted to an online therapist Q&A service), decide whether it contains a cognitive distortion and, if so, which type is dominant.\n\nCognitive distortion types:\n- Emotional Reasoning: Believing \"I feel that way, so it must be true\".\n- Overgeneralization: Drawing conclusions with limited and often negative experience.\n- Mental filter: Focusing only on limited negative aspects and not the excessive positive ones.\n- Should statements: Expecting things or personal behavior should be a certain way.\n- All-or-nothing thinking: Binary thought pattern. Considering anything short of perfection as a failure.\n- Mind Reading: Concluding that others are reacting negatively to you, without any basis in fact.\n- Fortune-telling: Predicting that an event will always result in the worst possible outcome.\n- Magnification: Exaggerating or catastrophizing the outcome of certain events or behavior.\n- Personalization: Holding oneself personally responsible for events beyond one's control.\n- Labeling: Attaching labels to oneself or others (ex: \"loser\", \"perfect\").\n\nNo Distortion: the speech reports facts, events, symptoms or feelings without an exaggerated or unsupported negative inference."
+     },
+     {
+      "role": "user",
+      "content": "Patient speech:\n\"\"\"\nFrom a 13 year old girl in the U.S.: My Stepdad is crazy. He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.” This made me think back on so many things, he would sometimes insult me on other matters like how “Ignorant” I am. He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water, and I only ever feel safe when he isn’t around.\n\"\"\"\n\nHypothesis: the speech contains NO cognitive distortion - it reports facts, events, symptoms or feelings without an exaggerated or unsupported negative inference.\nProposed evidence: (none given - look for the best supporting quote yourself, if any)\n\nTree-of-thought step 2 (EVALUATE). Using ONLY the text, argue briefly FOR the hypothesis, then AGAINST it (e.g. the thought may be realistic and supported by facts, or another type may fit better). Then rate how well the hypothesis fits on a 1-10 scale (10 = clearly correct, 1 = clearly wrong).\nWrite the rating as the LAST line, as JSON: {\"score\": <integer 1-10>}"
+     }
+    ],
+    "max_tokens": 1024,
+    "reasoning_effort": "none",
+    "seed": 42,
+    "temperature": 0.0
+   },
+   "status": 200,
+   "response_body": {
+    "id": "chatcmpl-962",
+    "object": "chat.completion",
+    "created": 1794536444,
+    "model": "qwen3.6:35b-mlx",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "**Argument FOR the hypothesis (No Distortion):**\nThe patient explicitly states that the stepfather \"hasn’t done anything to hurt me physically,\" grounding the narrative in a specific reality. The statement \"I only ever feel safe when he isn’t around\" is a direct report of an internal emotional state and feeling, rather than an objective claim about the external world or the stepfather's intent. The description of his habits (smoking, drinking, eating sweets) is presented as observed facts (\"the man smokes... downs sweets\") used to contextualize the patient's feelings of unsafety, rather than necessarily being a distorted inference.\n\n**Argument AGAINST the hypothesis (Presence of Distortion):**\nThe speech contains strong indicators of **Emotional Reasoning**. The core conclusion—\"He is crazy\"—is derived primarily from the feeling of unsafety and the hurt caused by the insult (\"I hope you end up weighing 300+ pounds\"), rather than objective evidence of insanity or abuse. The patient equates their feeling of being unsafe with the factual reality that the stepdad is \"crazy.\" Additionally, there are elements of **Mind Reading** and **Fortune-telling** in the interpretation of the insult: assuming the stepdad's words predict a specific negative future outcome (\"end up weighing 300+ pounds\") and interpreting his general behavior as inherently malicious or insane based on limited interactions. The label \"crazy\" is also a form of **Labeling**. Therefore, the speech is not just a report of facts but includes significant unsupported negative inferences driven by emotion.\n\n{\"score\": 2}"
+      },
+      "finish_reason": "stop"
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 569,
+     "completion_tokens": 329,
+     "total_tokens": 898
+    }
+   },
+   "latency_s": 7.324
+  }
+ ],
+ "prediction": {
+  "id": 1007,
+  "distorted": false,
+  "types": [],
+  "primary": "No Distortion",
+  "evidence": "",
+  "rationale": "{\"proposal_raw\": \"{\\n  \\\"candidates\\\": [\\n    {\\n      \\\"type\\\": \\\"Mental filter\\\",\\n      \\\"evidence\\\": \\\"He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"Overgeneralization\\\",\\n      \\\"evidence\\\": \\\"My Stepdad is crazy... He would sometimes insult me on other matters like how “Ignorant” I am.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"Personalization\\\",\\n      \\\"evidence\\\": \\\"He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.”\\\"\\n    }\\n  ]\\n}\", \"branches\": [{\"type\": \"Mental filter\", \"evidence\": \"He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water\", \"score\": 3.0, \"argument\": \"**Argument FOR the hypothesis:**\\nThe patient focuses heavily on the stepdad's negative behaviors (smoking, drinking, eating sweets) and his insulting comments. By listing these specific negative traits and actions, she constructs a narrative where he is hypocritical and dangerous. This could be seen as filtering out any neutral or positive interactions to focus exclusively on the \\\"crazy\\\" and harmful aspects of his behavior, thereby reinforcing her feeling that he is unsafe.\\n\\n**Argument AGAINST the hypothesis:**\\nThe core of the speech is not merely focusing on negative details while ignoring positives; it is a direct reaction to specific, verifiable events (the quote about weight, past insults). The statement \\\"He is the one to talk\\\" is a logical rebuttal to his hypocrisy, not necessarily a cognitive distortion. The dominant distortion here is actually **Mind Reading** or **Fortune-telling** regarding the stepdad's intent (\\\"I hope you end up weighing 300+ pounds\\\" implies a malicious prediction of her future), or potentially **Labeling** (\\\"He is crazy\\\"). However, the most prominent distortion in the final sentence (\\\"I only ever feel safe when he isn’t around\\\") is likely **Emotional Reasoning** (feeling unsafe means he is objectively dangerous) or **All-or-Nothing Thinking** (he is either a threat or not). The \\\"Mental Filter\\\" hypothesis ignores that the negative evidence cited (insults, threats) is presented as factual occurrences rather than just selective attention. The speech reports specific traumatic events and insults, which are facts, not necessarily distortions of those facts. Therefore, labeling it primarily as Mental Filter misses the more active distortions of interpreting intent or emotional reasoning.\"}, {\"type\": \"Overgeneralization\", \"evidence\": \"My Stepdad is crazy... He would sometimes insult me on other matters like how “Ignorant” I am.\", \"score\": 4.0, \"argument\": \"**Argument FOR the hypothesis:**\\nThe patient states, \\\"My Stepdad is crazy,\\\" based on a single recent comment (\\\"I hope you end up weighing 300+ pounds\\\") and a general pattern of insults regarding her intelligence. Labeling an entire person as \\\"crazy\\\" based on specific negative interactions can be viewed as an overgeneralization, where the patient takes specific instances of hurtful behavior and applies a broad, negative label to the individual's overall character or mental state.\\n\\n**Argument AGAINST the hypothesis:**\\nThe term \\\"crazy\\\" is often used colloquially to express shock or anger at a specific statement rather than a clinical diagnosis or a logical generalization about the stepdad's entire personality. The speech provides concrete evidence of verbal abuse (insults about being ignorant, wishing weight gain) and behavioral contradictions (smoking/drinking while criticizing her). The feeling that he is \\\"crazy\\\" is a reaction to these specific, harmful actions rather than an unwarranted leap from limited data. Furthermore, the statement \\\"I only ever feel safe when he isn’t around\\\" reflects a realistic assessment of safety based on repeated negative experiences, not necessarily a distortion. A stronger candidate for distortion might be **Labeling** (attaching the label \\\"crazy\\\" to him) or simply reporting facts of verbal abuse without a clear cognitive error in the inference itself, as the stepdad's behavior is objectively harmful. The hypothesis of Overgeneralization is weak because the conclusion (\\\"he is crazy\\\") is more of an emotional reaction/label than a logical generalization about future events or broad traits derived from limited data.\"}, {\"type\": \"Personalization\", \"evidence\": \"He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.”\", \"score\": 2.0, \"argument\": \"**Argument FOR:**\\nThe patient describes feeling unsafe and being subjected to verbal abuse (\\\"insulted,\\\" \\\"hope you end up weighing 300+ pounds\\\"). Personalization involves taking responsibility for things beyond one's control. The patient might be internalizing the stepdad's negative comments, implying that his insults reflect her actual worth or future, thereby making her responsible for his toxic behavior or believing she is the cause of his negativity.\\n\\n**Argument AGAINST:**\\nThe speech primarily exhibits **Mind Reading** and **Fortune-telling**. The stepdad's comment (\\\"I hope you end up weighing 300+ pounds\\\") is a prediction of a negative future outcome, which aligns with Fortune-telling. Furthermore, the patient interprets his general behavior (smoking, drinking) as a direct personal attack or judgment on her character (\\\"Ignorant\\\"), assuming he is reacting negatively to her without clear evidence of his internal state regarding her specific worth beyond the insults. The core distortion is not that she feels *responsible* for his actions (Personalization), but rather that she is interpreting his hostile statements as definitive truths about her future and character (Mind Reading/Fortune-telling). The statement \\\"I only ever feel safe when he isn’t around\\\" is a factual report of her emotional state in response to his behavior, not necessarily a cognitive distortion of responsibility.\"}, {\"type\": \"No Distortion\", \"evidence\": \"\", \"score\": 2.0, \"argument\": \"**Argument FOR the hypothesis (No Distortion):**\\nThe patient explicitly states that the stepfather \\\"hasn’t done anything to hurt me physically,\\\" grounding the narrative in a specific reality. The statement \\\"I only ever feel safe when he isn’t around\\\" is a direct report of an internal emotional state and feeling, rather than an objective claim about the external world or the stepfather's intent. The description of his habits (smoking, drinking, eating sweets) is presented as observed facts (\\\"the man smokes... downs sweets\\\") used to contextualize the patient's feelings of unsafety, rather than necessarily being a distorted inference.\\n\\n**Argument AGAINST the hypothesis (Presence of Distortion):**\\nThe speech contains strong indicators of **Emotional Reasoning**. The core conclusion—\\\"He is crazy\\\"—is derived primarily from the feeling of unsafety and the hurt caused by the insult (\\\"I hope you end up weighing 300+ pounds\\\"), rather than objective evidence of insanity or abuse. The patient equates their feeling of being unsafe with the factual reality that the stepdad is \\\"crazy.\\\" Additionally, there are elements of **Mind Reading** and **Fortune-telling** in the interpretation of the insult: assuming the stepdad's words predict a specific negative future outcome (\\\"end up weighing 300+ pounds\\\") and interpreting his general behavior as inherently malicious or insane based on limited interactions. The label \\\"crazy\\\" is also a form of **Labeling**. Therefore, the speech is not just a report of facts but includes significant unsupported negative inferences driven by emotion.\"}], \"threshold\": 6, \"selected\": [\"No Distortion\"]}",
+  "raw": "[{\"type\": \"Mental filter\", \"evidence\": \"He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water\", \"score\": 3.0, \"argument\": \"**Argument FOR the hypothesis:**\\nThe patient focuses heavily on the stepdad's negative behaviors (smoking, drinking, eating sweets) and his insulting comments. By listing these specific negative traits and actions, she constructs a narrative where he is hypocritical and dangerous. This could be seen as filtering out any neutral or positive interactions to focus exclusively on the \\\"crazy\\\" and harmful aspects of his behavior, thereby reinforcing her feeling that he is unsafe.\\n\\n**Argument AGAINST the hypothesis:**\\nThe core of the speech is not merely focusing on negative details while ignoring positives; it is a direct reaction to specific, verifiable events (the quote about weight, past insults). The statement \\\"He is the one to talk\\\" is a logical rebuttal to his hypocrisy, not necessarily a cognitive distortion. The dominant distortion here is actually **Mind Reading** or **Fortune-telling** regarding the stepdad's intent (\\\"I hope you end up weighing 300+ pounds\\\" implies a malicious prediction of her future), or potentially **Labeling** (\\\"He is crazy\\\"). However, the most prominent distortion in the final sentence (\\\"I only ever feel safe when he isn’t around\\\") is likely **Emotional Reasoning** (feeling unsafe means he is objectively dangerous) or **All-or-Nothing Thinking** (he is either a threat or not). The \\\"Mental Filter\\\" hypothesis ignores that the negative evidence cited (insults, threats) is presented as factual occurrences rather than just selective attention. The speech reports specific traumatic events and insults, which are facts, not necessarily distortions of those facts. Therefore, labeling it primarily as Mental Filter misses the more active distortions of interpreting intent or emotional reasoning.\"}, {\"type\": \"Overgeneralization\", \"evidence\": \"My Stepdad is crazy... He would sometimes insult me on other matters like how “Ignorant” I am.\", \"score\": 4.0, \"argument\": \"**Argument FOR the hypothesis:**\\nThe patient states, \\\"My Stepdad is crazy,\\\" based on a single recent comment (\\\"I hope you end up weighing 300+ pounds\\\") and a general pattern of insults regarding her intelligence. Labeling an entire person as \\\"crazy\\\" based on specific negative interactions can be viewed as an overgeneralization, where the patient takes specific instances of hurtful behavior and applies a broad, negative label to the individual's overall character or mental state.\\n\\n**Argument AGAINST the hypothesis:**\\nThe term \\\"crazy\\\" is often used colloquially to express shock or anger at a specific statement rather than a clinical diagnosis or a logical generalization about the stepdad's entire personality. The speech provides concrete evidence of verbal abuse (insults about being ignorant, wishing weight gain) and behavioral contradictions (smoking/drinking while criticizing her). The feeling that he is \\\"crazy\\\" is a reaction to these specific, harmful actions rather than an unwarranted leap from limited data. Furthermore, the statement \\\"I only ever feel safe when he isn’t around\\\" reflects a realistic assessment of safety based on repeated negative experiences, not necessarily a distortion. A stronger candidate for distortion might be **Labeling** (attaching the label \\\"crazy\\\" to him) or simply reporting facts of verbal abuse without a clear cognitive error in the inference itself, as the stepdad's behavior is objectively harmful. The hypothesis of Overgeneralization is weak because the conclusion (\\\"he is crazy\\\") is more of an emotional reaction/label than a logical generalization about future events or broad traits derived from limited data.\"}, {\"type\": \"Personalization\", \"evidence\": \"He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.”\", \"score\": 2.0, \"argument\": \"**Argument FOR:**\\nThe patient describes feeling unsafe and being subjected to verbal abuse (\\\"insulted,\\\" \\\"hope you end up weighing 300+ pounds\\\"). Personalization involves taking responsibility for things beyond one's control. The patient might be internalizing the stepdad's negative comments, implying that his insults reflect her actual worth or future, thereby making her responsible for his toxic behavior or believing she is the cause of his negativity.\\n\\n**Argument AGAINST:**\\nThe speech primarily exhibits **Mind Reading** and **Fortune-telling**. The stepdad's comment (\\\"I hope you end up weighing 300+ pounds\\\") is a prediction of a negative future outcome, which aligns with Fortune-telling. Furthermore, the patient interprets his general behavior (smoking, drinking) as a direct personal attack or judgment on her character (\\\"Ignorant\\\"), assuming he is reacting negatively to her without clear evidence of his internal state regarding her specific worth beyond the insults. The core distortion is not that she feels *responsible* for his actions (Personalization), but rather that she is interpreting his hostile statements as definitive truths about her future and character (Mind Reading/Fortune-telling). The statement \\\"I only ever feel safe when he isn’t around\\\" is a factual report of her emotional state in response to his behavior, not necessarily a cognitive distortion of responsibility.\"}, {\"type\": \"No Distortion\", \"evidence\": \"\", \"score\": 2.0, \"argument\": \"**Argument FOR the hypothesis (No Distortion):**\\nThe patient explicitly states that the stepfather \\\"hasn’t done anything to hurt me physically,\\\" grounding the narrative in a specific reality. The statement \\\"I only ever feel safe when he isn’t around\\\" is a direct report of an internal emotional state and feeling, rather than an objective claim about the external world or the stepfather's intent. The description of his habits (smoking, drinking, eating sweets) is presented as observed facts (\\\"the man smokes... downs sweets\\\") used to contextualize the patient's feelings of unsafety, rather than necessarily being a distorted inference.\\n\\n**Argument AGAINST the hypothesis (Presence of Distortion):**\\nThe speech contains strong indicators of **Emotional Reasoning**. The core conclusion—\\\"He is crazy\\\"—is derived primarily from the feeling of unsafety and the hurt caused by the insult (\\\"I hope you end up weighing 300+ pounds\\\"), rather than objective evidence of insanity or abuse. The patient equates their feeling of being unsafe with the factual reality that the stepdad is \\\"crazy.\\\" Additionally, there are elements of **Mind Reading** and **Fortune-telling** in the interpretation of the insult: assuming the stepdad's words predict a specific negative future outcome (\\\"end up weighing 300+ pounds\\\") and interpreting his general behavior as inherently malicious or insane based on limited interactions. The label \\\"crazy\\\" is also a form of **Labeling**. Therefore, the speech is not just a report of facts but includes significant unsupported negative inferences driven by emotion.\"}]",
+  "parse_ok": true,
+  "method": "tree_of_thought",
+  "provider": "ollama",
+  "model": "qwen3.6:35b-mlx",
+  "usage": {
+   "calls": 5,
+   "in_tokens": 2839,
+   "out_tokens": 1477,
+   "latency_s": 33.867000000000004,
+   "cached_calls": 0
+  }
+ },
+ "tree": {
+  "proposal_raw": "{\n  \"candidates\": [\n    {\n      \"type\": \"Mental filter\",\n      \"evidence\": \"He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water\"\n    },\n    {\n      \"type\": \"Overgeneralization\",\n      \"evidence\": \"My Stepdad is crazy... He would sometimes insult me on other matters like how “Ignorant” I am.\"\n    },\n    {\n      \"type\": \"Personalization\",\n      \"evidence\": \"He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.”\"\n    }\n  ]\n}",
+  "branches": [
+   {
+    "type": "Mental filter",
+    "evidence": "He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water",
+    "score": 3.0,
+    "argument": "**Argument FOR the hypothesis:**\nThe patient focuses heavily on the stepdad's negative behaviors (smoking, drinking, eating sweets) and his insulting comments. By listing these specific negative traits and actions, she constructs a narrative where he is hypocritical and dangerous. This could be seen as filtering out any neutral or positive interactions to focus exclusively on the \"crazy\" and harmful aspects of his behavior, thereby reinforcing her feeling that he is unsafe.\n\n**Argument AGAINST the hypothesis:**\nThe core of the speech is not merely focusing on negative details while ignoring positives; it is a direct reaction to specific, verifiable events (the quote about weight, past insults). The statement \"He is the one to talk\" is a logical rebuttal to his hypocrisy, not necessarily a cognitive distortion. The dominant distortion here is actually **Mind Reading** or **Fortune-telling** regarding the stepdad's intent (\"I hope you end up weighing 300+ pounds\" implies a malicious prediction of her future), or potentially **Labeling** (\"He is crazy\"). However, the most prominent distortion in the final sentence (\"I only ever feel safe when he isn’t around\") is likely **Emotional Reasoning** (feeling unsafe means he is objectively dangerous) or **All-or-Nothing Thinking** (he is either a threat or not). The \"Mental Filter\" hypothesis ignores that the negative evidence cited (insults, threats) is presented as factual occurrences rather than just selective attention. The speech reports specific traumatic events and insults, which are facts, not necessarily distortions of those facts. Therefore, labeling it primarily as Mental Filter misses the more active distortions of interpreting intent or emotional reasoning."
+   },
+   {
+    "type": "Overgeneralization",
+    "evidence": "My Stepdad is crazy... He would sometimes insult me on other matters like how “Ignorant” I am.",
+    "score": 4.0,
+    "argument": "**Argument FOR the hypothesis:**\nThe patient states, \"My Stepdad is crazy,\" based on a single recent comment (\"I hope you end up weighing 300+ pounds\") and a general pattern of insults regarding her intelligence. Labeling an entire person as \"crazy\" based on specific negative interactions can be viewed as an overgeneralization, where the patient takes specific instances of hurtful behavior and applies a broad, negative label to the individual's overall character or mental state.\n\n**Argument AGAINST the hypothesis:**\nThe term \"crazy\" is often used colloquially to express shock or anger at a specific statement rather than a clinical diagnosis or a logical generalization about the stepdad's entire personality. The speech provides concrete evidence of verbal abuse (insults about being ignorant, wishing weight gain) and behavioral contradictions (smoking/drinking while criticizing her). The feeling that he is \"crazy\" is a reaction to these specific, harmful actions rather than an unwarranted leap from limited data. Furthermore, the statement \"I only ever feel safe when he isn’t around\" reflects a realistic assessment of safety based on repeated negative experiences, not necessarily a distortion. A stronger candidate for distortion might be **Labeling** (attaching the label \"crazy\" to him) or simply reporting facts of verbal abuse without a clear cognitive error in the inference itself, as the stepdad's behavior is objectively harmful. The hypothesis of Overgeneralization is weak because the conclusion (\"he is crazy\") is more of an emotional reaction/label than a logical generalization about future events or broad traits derived from limited data."
+   },
+   {
+    "type": "Personalization",
+    "evidence": "He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.”",
+    "score": 2.0,
+    "argument": "**Argument FOR:**\nThe patient describes feeling unsafe and being subjected to verbal abuse (\"insulted,\" \"hope you end up weighing 300+ pounds\"). Personalization involves taking responsibility for things beyond one's control. The patient might be internalizing the stepdad's negative comments, implying that his insults reflect her actual worth or future, thereby making her responsible for his toxic behavior or believing she is the cause of his negativity.\n\n**Argument AGAINST:**\nThe speech primarily exhibits **Mind Reading** and **Fortune-telling**. The stepdad's comment (\"I hope you end up weighing 300+ pounds\") is a prediction of a negative future outcome, which aligns with Fortune-telling. Furthermore, the patient interprets his general behavior (smoking, drinking) as a direct personal attack or judgment on her character (\"Ignorant\"), assuming he is reacting negatively to her without clear evidence of his internal state regarding her specific worth beyond the insults. The core distortion is not that she feels *responsible* for his actions (Personalization), but rather that she is interpreting his hostile statements as definitive truths about her future and character (Mind Reading/Fortune-telling). The statement \"I only ever feel safe when he isn’t around\" is a factual report of her emotional state in response to his behavior, not necessarily a cognitive distortion of responsibility."
+   },
+   {
+    "type": "No Distortion",
+    "evidence": "",
+    "score": 2.0,
+    "argument": "**Argument FOR the hypothesis (No Distortion):**\nThe patient explicitly states that the stepfather \"hasn’t done anything to hurt me physically,\" grounding the narrative in a specific reality. The statement \"I only ever feel safe when he isn’t around\" is a direct report of an internal emotional state and feeling, rather than an objective claim about the external world or the stepfather's intent. The description of his habits (smoking, drinking, eating sweets) is presented as observed facts (\"the man smokes... downs sweets\") used to contextualize the patient's feelings of unsafety, rather than necessarily being a distorted inference.\n\n**Argument AGAINST the hypothesis (Presence of Distortion):**\nThe speech contains strong indicators of **Emotional Reasoning**. The core conclusion—\"He is crazy\"—is derived primarily from the feeling of unsafety and the hurt caused by the insult (\"I hope you end up weighing 300+ pounds\"), rather than objective evidence of insanity or abuse. The patient equates their feeling of being unsafe with the factual reality that the stepdad is \"crazy.\" Additionally, there are elements of **Mind Reading** and **Fortune-telling** in the interpretation of the insult: assuming the stepdad's words predict a specific negative future outcome (\"end up weighing 300+ pounds\") and interpreting his general behavior as inherently malicious or insane based on limited interactions. The label \"crazy\" is also a form of **Labeling**. Therefore, the speech is not just a report of facts but includes significant unsupported negative inferences driven by emotion."
+   }
+  ],
+  "threshold": 6,
+  "selected": [
+   "No Distortion"
+  ]
+ }
+}

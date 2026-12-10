@@ -1,0 +1,3 @@
+layer,detection F1 (eval n=200),type weighted F1 (eval),detection F1 (full test),type weighted F1 (full test),C det / cls
+last (hidden_states[-1]),0.7859922178988327,0.2789070583599426,0.7866868381240545,0.271426827682944,0.002 / 0.0005
+second-to-last (hidden_states[-2]),0.7686274509803922,0.30780821665953206,0.7792998477929984,0.2876202682407001,0.002 / 0.0005

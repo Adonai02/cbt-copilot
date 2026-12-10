@@ -1,0 +1,81 @@
+{
+ "technique": "cot",
+ "name": "Chain-of-thought",
+ "method": "zero_shot_cot",
+ "item_id": 1007,
+ "gold": "Labeling",
+ "text": "From a 13 year old girl in the U.S.: My Stepdad is crazy. He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.” This made me think back on so many things, he would sometimes insult me on other matters like how “Ignorant” I am. He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water, and I only ever feel safe when he isn’t around.",
+ "calls": [
+  {
+   "method": "POST",
+   "url": "http://localhost:11434/v1/chat/completions",
+   "headers": {
+    "authorization": "Bearer ***",
+    "content-type": "application/json"
+   },
+   "request_body": {
+    "model": "qwen3.6:35b-mlx",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are an expert clinical psychologist trained in cognitive behavioral therapy (CBT). You analyze a patient's speech (a question posted to an online therapist Q&A service), decide whether it contains a cognitive distortion and, if so, which type is dominant.\n\nCognitive distortion types:\n- Emotional Reasoning: Believing \"I feel that way, so it must be true\".\n- Overgeneralization: Drawing conclusions with limited and often negative experience.\n- Mental filter: Focusing only on limited negative aspects and not the excessive positive ones.\n- Should statements: Expecting things or personal behavior should be a certain way.\n- All-or-nothing thinking: Binary thought pattern. Considering anything short of perfection as a failure.\n- Mind Reading: Concluding that others are reacting negatively to you, without any basis in fact.\n- Fortune-telling: Predicting that an event will always result in the worst possible outcome.\n- Magnification: Exaggerating or catastrophizing the outcome of certain events or behavior.\n- Personalization: Holding oneself personally responsible for events beyond one's control.\n- Labeling: Attaching labels to oneself or others (ex: \"loser\", \"perfect\").\n\nNo Distortion: the speech reports facts, events, symptoms or feelings without an exaggerated or unsupported negative inference."
+     },
+     {
+      "role": "user",
+      "content": "Patient speech:\n\"\"\"\nFrom a 13 year old girl in the U.S.: My Stepdad is crazy. He hasn’t done anything to hurt me physically, but just today he said, and I quote. “I hope you end up weighing 300+ pounds.” This made me think back on so many things, he would sometimes insult me on other matters like how “Ignorant” I am. He is the one to talk, the man smokes and drinks, even though he is completely aware of the consequences, he downs sweets like I down water, and I only ever feel safe when he isn’t around.\n\"\"\"\n\nDoes this speech contain a cognitive distortion? If yes, which type(s)?\nOutput format: one line of JSON with exactly these keys:\n{\"distorted\": true or false, \"types\": [up to 2 distortion type names from the list, most dominant first; [] if not distorted], \"evidence\": \"<short verbatim quote from the speech showing the distortion, or empty>\"}\nLet's think step by step. First reason concisely about the speech (what is fact vs. the patient's interpretation, which definition fits best), then write the JSON line as the LAST line of your answer."
+     }
+    ],
+    "max_tokens": 1024,
+    "reasoning_effort": "none",
+    "seed": 42,
+    "temperature": 0.0
+   },
+   "status": 200,
+   "response_body": {
+    "id": "chatcmpl-751",
+    "object": "chat.completion",
+    "created": 1794536410,
+    "model": "qwen3.6:35b-mlx",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "The patient describes specific events: a verbal insult from her stepfather regarding weight and past comments about being \"ignorant,\" as well as observations of his smoking, drinking, and eating habits. She also states her feeling of safety is dependent on his absence.\n\nLet's analyze for cognitive distortions:\n1.  **Emotional Reasoning**: The patient states, \"I only ever feel safe when he isn’t around.\" This implies that because she *feels* unsafe or threatened by him, the situation must be objectively dangerous or negative in a way that defines his character entirely as \"crazy\" and threatening. However, this is a borderline case because the stepfather's behavior (verbal abuse/insults) provides factual basis for feeling unsafe. It is not purely emotional reasoning where the feeling exists without external cause; here, the cause (insults) is stated.\n2.  **Labeling**: The patient calls her stepdad \"crazy.\" This is a global negative label applied to a person based on specific behaviors. Labeling involves attaching a fixed, negative identity to someone rather than describing their behavior.\n3.  **Mind Reading / Fortune Telling**: The quote \"I hope you end up weighing 300+ pounds\" is the stepdad's statement, not the patient's prediction. The patient is reporting this insult. She does not predict her own future weight; she reports his wish for it.\n4.  **Personalization**: The patient feels responsible or targeted by the insults (\"Ignorant\"), but the text focuses more on his behavior and her reaction to it rather than taking responsibility for events beyond her control (like his smoking).\n\nThe most prominent distortion is **Labeling**. She categorizes her stepdad as \"crazy\" based on his actions. While \"crazy\" can be a colloquialism, in the context of CBT analysis, applying a global negative label to a person's character (\"He is crazy\") rather than evaluating specific behaviors fits the definition of labeling.\n\nAnother potential candidate is **Emotional Reasoning** if we interpret \"I only ever feel safe when he isn’t around\" as the primary driver of her conclusion that he is \"crazy\" and dangerous, implying that her internal state defines his external reality. However, given the explicit verbal abuse cited, the emotional response is a reaction to facts.\n\nLet's look closer at **Labeling**. The phrase \"My Stepdad is crazy\" is a definitive label. The evidence is the direct quote.\n\nIs there **All-or-Nothing Thinking**? No, she acknowledges he hasn't hurt her physically.\nIs there **Mental Filter**? She focuses on negative aspects (insults) but also notes positive/neutral facts (he smokes/drinks). It's not a clear filter excluding all positives.\n\nThe strongest fit is **Labeling** due to the characterization of the stepdad as \"crazy.\"\n\n{\"distorted\": true, \"types\": [\"Labeling\"], \"evidence\": \"My Stepdad is crazy.\"}"
+      },
+      "finish_reason": "stop"
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 546,
+     "completion_tokens": 629,
+     "total_tokens": 1175
+    }
+   },
+   "latency_s": 13.117
+  }
+ ],
+ "prediction": {
+  "id": 1007,
+  "distorted": true,
+  "types": [
+   "Labeling"
+  ],
+  "primary": "Labeling",
+  "evidence": "My Stepdad is crazy.",
+  "rationale": "The patient describes specific events: a verbal insult from her stepfather regarding weight and past comments about being \"ignorant,\" as well as observations of his smoking, drinking, and eating habits. She also states her feeling of safety is dependent on his absence.\n\nLet's analyze for cognitive distortions:\n1.  **Emotional Reasoning**: The patient states, \"I only ever feel safe when he isn’t around.\" This implies that because she *feels* unsafe or threatened by him, the situation must be objectively dangerous or negative in a way that defines his character entirely as \"crazy\" and threatening. However, this is a borderline case because the stepfather's behavior (verbal abuse/insults) provides factual basis for feeling unsafe. It is not purely emotional reasoning where the feeling exists without external cause; here, the cause (insults) is stated.\n2.  **Labeling**: The patient calls her stepdad \"crazy.\" This is a global negative label applied to a person based on specific behaviors. Labeling involves attaching a fixed, negative identity to someone rather than describing their behavior.\n3.  **Mind Reading / Fortune Telling**: The quote \"I hope you end up weighing 300+ pounds\" is the stepdad's statement, not the patient's prediction. The patient is reporting this insult. She does not predict her own future weight; she reports his wish for it.\n4.  **Personalization**: The patient feels responsible or targeted by the insults (\"Ignorant\"), but the text focuses more on his behavior and her reaction to it rather than taking responsibility for events beyond her control (like his smoking).\n\nThe most prominent distortion is **Labeling**. She categorizes her stepdad as \"crazy\" based on his actions. While \"crazy\" can be a colloquialism, in the context of CBT analysis, applying a global negative label to a person's character (\"He is crazy\") rather than evaluating specific behaviors fits the definition of labeling.\n\nAnother potential candidate is **Emotional Reasoning** if we interpret \"I only ever feel safe when he isn’t around\" as the primary driver of her conclusion that he is \"crazy\" and dangerous, implying that her internal state defines his external reality. However, given the explicit verbal abuse cited, the emotional response is a reaction to facts.\n\nLet's look closer at **Labeling**. The phrase \"My Stepdad is crazy\" is a definitive label. The evidence is the direct quote.\n\nIs there **All-or-Nothing Thinking**? No, she acknowledges he hasn't hurt her physically.\nIs there **Mental Filter**? She focuses on negative aspects (insults) but also notes positive/neutral facts (he smokes/drinks). It's not a clear filter excluding all positives.\n\nThe strongest fit is **Labeling** due to the characterization of the stepdad as \"crazy.\"",
+  "raw": "The patient describes specific events: a verbal insult from her stepfather regarding weight and past comments about being \"ignorant,\" as well as observations of his smoking, drinking, and eating habits. She also states her feeling of safety is dependent on his absence.\n\nLet's analyze for cognitive distortions:\n1.  **Emotional Reasoning**: The patient states, \"I only ever feel safe when he isn’t around.\" This implies that because she *feels* unsafe or threatened by him, the situation must be objectively dangerous or negative in a way that defines his character entirely as \"crazy\" and threatening. However, this is a borderline case because the stepfather's behavior (verbal abuse/insults) provides factual basis for feeling unsafe. It is not purely emotional reasoning where the feeling exists without external cause; here, the cause (insults) is stated.\n2.  **Labeling**: The patient calls her stepdad \"crazy.\" This is a global negative label applied to a person based on specific behaviors. Labeling involves attaching a fixed, negative identity to someone rather than describing their behavior.\n3.  **Mind Reading / Fortune Telling**: The quote \"I hope you end up weighing 300+ pounds\" is the stepdad's statement, not the patient's prediction. The patient is reporting this insult. She does not predict her own future weight; she reports his wish for it.\n4.  **Personalization**: The patient feels responsible or targeted by the insults (\"Ignorant\"), but the text focuses more on his behavior and her reaction to it rather than taking responsibility for events beyond her control (like his smoking).\n\nThe most prominent distortion is **Labeling**. She categorizes her stepdad as \"crazy\" based on his actions. While \"crazy\" can be a colloquialism, in the context of CBT analysis, applying a global negative label to a person's character (\"He is crazy\") rather than evaluating specific behaviors fits the definition of labeling.\n\nAnother potential candidate is **Emotional Reasoning** if we interpret \"I only ever feel safe when he isn’t around\" as the primary driver of her conclusion that he is \"crazy\" and dangerous, implying that her internal state defines his external reality. However, given the explicit verbal abuse cited, the emotional response is a reaction to facts.\n\nLet's look closer at **Labeling**. The phrase \"My Stepdad is crazy\" is a definitive label. The evidence is the direct quote.\n\nIs there **All-or-Nothing Thinking**? No, she acknowledges he hasn't hurt her physically.\nIs there **Mental Filter**? She focuses on negative aspects (insults) but also notes positive/neutral facts (he smokes/drinks). It's not a clear filter excluding all positives.\n\nThe strongest fit is **Labeling** due to the characterization of the stepdad as \"crazy.\"\n\n{\"distorted\": true, \"types\": [\"Labeling\"], \"evidence\": \"My Stepdad is crazy.\"}",
+  "parse_ok": true,
+  "method": "zero_shot_cot",
+  "provider": "ollama",
+  "model": "qwen3.6:35b-mlx",
+  "usage": {
+   "calls": 1,
+   "in_tokens": 546,
+   "out_tokens": 629,
+   "latency_s": 13.117,
+   "cached_calls": 0
+  }
+ }
+}
